@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вишлист на Новый 2027 год</title>
+<meta name="description" content="Новогодний вишлист: необычные подарки со ссылками на Ozon и Kaspi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#12163a; --night2:#1b2050; --frost:#eaf1ff; --mandarin:#ff8a1f; --spruce:#0f3d33; --paper:#f6efe2; --ink:#1a1a2e;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Onest',system-ui,sans-serif;background:var(--night);color:var(--frost);line-height:1.55;min-height:100vh;
+  background-image:radial-gradient(60rem 30rem at 80% -10%,#2a2f7a55,transparent),radial-gradient(40rem 25rem at 0% 30%,#0f3d3355,transparent)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px}
+h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.lead{margin-top:18px;max-width:52ch;color:#c5d0f0;font-size:1.05rem}
+.clock{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.unit{background:var(--mandarin);color:var(--night);border-radius:18px;padding:12px 18px 10px;min-width:92px;text-align:center;transform:rotate(-2deg)}
+.unit:nth-child(even){transform:rotate(2deg);background:var(--frost)}
+.unit b{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.unit span{font-size:.85rem;font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 10px}
+.filters button{font:inherit;font-weight:500;cursor:pointer;border:1.5px solid #4a529a;background:transparent;color:var(--frost);padding:8px 16px;border-radius:999px}
+.filters button[aria-pressed=true]{background:var(--frost);color:var(--night);border-color:var(--frost)}
+.filters button:hover{border-color:var(--mandarin)}
+:focus-visible{outline:3px solid var(--mandarin);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:44px 26px;padding:44px 0 80px;list-style:none;padding-left:0}
+.tag{position:relative;background:var(--paper);color:var(--ink);border-radius:6px 6px 22px 22px;padding:58px 20px 20px;display:flex;flex-direction:column;gap:10px;
+  clip-path:polygon(0 18px,calc(50% - 34px) 0,calc(50% + 34px) 0,100% 18px,100% 100%,0 100%);box-shadow:none}
+.tagwrap{position:relative;filter:drop-shadow(0 14px 22px #0006);transform:rotate(var(--r,0deg));transform-origin:50% 0;transition:transform .25s}
+.tagwrap:hover{transform:rotate(0)}
+.tagwrap::before{content:"";position:absolute;left:50%;top:-34px;width:2px;height:48px;background:var(--mandarin);z-index:2;transform:translateX(-50%)}
+.hole{position:absolute;left:50%;top:12px;width:16px;height:16px;border-radius:50%;background:var(--night);transform:translateX(-50%);z-index:3;box-shadow:inset 0 0 0 3px var(--mandarin)}
+.emoji{font-size:2.6rem;line-height:1}
+.tag h2{font-family:'Unbounded',sans-serif;font-weight:500;font-size:1.02rem;line-height:1.25}
+.tag p{font-size:.93rem;color:#44445f;flex:1}
+.cat{font-size:.82rem;font-weight:600;color:var(--spruce)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.links a{font-weight:600;font-size:.9rem;text-decoration:none;padding:9px 14px;border-radius:10px;border:2px solid var(--ink);color:var(--ink)}
+.links a.main{background:var(--ink);color:var(--paper)}
+.links a:hover{background:var(--mandarin);border-color:var(--mandarin);color:var(--ink)}
+footer{padding:0 0 60px;color:#9aa6d4;font-size:.9rem}
+footer p{max-width:62ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <h1>Вишлист на Новый 2027 год</h1>
+  <p class="lead">Подарки, которые я бы реально открыл с радостью. Нажмите «Ozon» или «Kaspi», чтобы посмотреть товар и выбрать продавца.</p>
+  <div class="clock" role="timer" aria-label="До Нового года осталось">
+    <div class="unit"><b id="d">–</b><span>дней</span></div>
+    <div class="unit"><b id="h">–</b><span>часов</span></div>
+    <div class="unit"><b id="m">–</b><span>минут</span></div>
+    <div class="unit"><b id="s">–</b><span>секунд</span></div>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <div class="filters" id="filters" role="group" aria-label="Категории"></div>
+  <ul class="grid" id="grid"></ul>
+</div></main>
+<footer><div class="wrap"><p>Ссылки на Kaspi и часть ссылок на Ozon ведут на поиск по названию: так вы всегда увидите товары, которые есть в наличии в Казахстане, и сможете выбрать подходящую цену.</p></div></footer>
+
+<script>
+const oz = q => 'https://ozon.kz/search/?text=' + encodeURIComponent(q);
+const ks = q => 'https://kaspi.kz/shop/search/?text=' + encodeURIComponent(q);
+const items = [
+ {e:'🔬',t:'Цифровой микроскоп DM-1000',d:'Разглядывать монеты, платы и снежинки на экране. Смотреть всё вокруг вблизи.',c:'Наука',ozon:'https://ozon.kz/category/mikroskop-usb/',kaspi:ks('цифровой USB микроскоп')},
+ {e:'🗣️',t:'Яндекс Станция Лайт 2 с Алисой',d:'Колонка с голосовым помощником, фиолетовая, без часов.',c:'Умный дом',ozon:'https://ozon.kz/product/yandeks-stantsiya-layt-2-s-alisoy-bez-chasov-6vt-fioletovyy-5894286723/',kaspi:ks('Яндекс Станция Лайт 2')},
+ {e:'🖱️',t:'AULA V9 Pro White, беспроводная мышь',d:'Лёгкая белая игровая мышь без проводов.',c:'Гаджеты',ozon:'https://ozon.kz/product/aula-v9pro-white-besprovodnaya-igrovaya-mysh-belaya-3224975089/',kaspi:ks('AULA V9 Pro белая мышь')},
+ {e:'🌕',t:'Левитирующая Луна или глобус',d:'Шар парит над магнитной подставкой, светится и медленно вращается.',c:'Для дома',q:'левитирующий глобус луна ночник'},
+ {e:'🚀',t:'Проектор звёздного неба «Космонавт»',d:'Космонавт, который разворачивает по потолку целую галактику.',c:'Для дома',q:'проектор звездного неба космонавт'},
+ {e:'⚡',t:'Плазменный шар Тесла',d:'Молнии под стеклом тянутся к вашей руке. Эффектно и безопасно.',c:'Наука',q:'плазменный шар тесла'},
+ {e:'🧲',t:'Неокуб, магнитные шарики',d:'216 магнитов, из которых получается всё: от кубика до цепочки. Антистресс на рабочий стол.',c:'Головоломки',q:'неокуб магнитные шарики 216'},
+ {e:'🎬',t:'Мини-проектор HY300',d:'Кино на стене в любой комнате. Помещается в рюкзак.',c:'Гаджеты',q:'мини проектор HY300'},
+ {e:'🫧',t:'Лавовая лампа',d:'Цветной воск медленно плывёт вверх и вниз. Уют, как в 70-х.',c:'Для дома',q:'лавовая лампа'},
+ {e:'🪴',t:'LEGO Icons «Бонсай» или цветы',d:'Дерево или букет из деталей, которые никогда не завянут.',c:'Головоломки',q:'LEGO Icons Бонсай'},
+ {e:'🖨️',t:'Мини-термопринтер для наклеек',d:'Печатает стикеры, заметки и фото прямо с телефона, без чернил.',c:'Гаджеты',q:'мини термопринтер карманный принтер для телефона'},
+ {e:'🧩',t:'Магнитный скоростной кубик Рубика',d:'Магнитный спидкуб 3×3 для новых рекордов сборки.',c:'Головоломки',q:'магнитный спидкуб 3x3 gan'},
+ {e:'🐣',t:'Тамагочи',d:'Карманный питомец, как в детстве. Кормить, играть и не забывать.',c:'Ностальгия',q:'тамагочи'},
+ {e:'🌱',t:'Умный садик для зелени',d:'Гидропонная подставка с подсветкой: свежая зелень на подоконнике даже зимой.',c:'Для дома',q:'умный сад гидропоника для дома с подсветкой'},
+ {e:'🕹️',t:'Ретро-приставка с тысячами игр',d:'Классические игры 90-х на одной маленькой консоли.',c:'Ностальгия',q:'ретро игровая приставка портативная'},
+ {e:'☕',t:'Кружка-мешалка',d:'Сама перемешивает напиток. Какао зимним вечером без ложки.',c:'Для дома',q:'кружка саморазмешивающаяся'}
+];
+const cats = ['Все', ...new Set(items.map(i => i.c))];
+const grid = document.getElementById('grid'), fl = document.getElementById('filters');
+function render(cat){
+  grid.innerHTML='';
+  items.filter(i => cat==='Все' || i.c===cat).forEach((i,n)=>{
+    const li=document.createElement('li');
+    li.className='tagwrap'; li.style.setProperty('--r',((n%3)-1)*1.6+'deg');
+    const o=i.ozon||oz(i.q), k=i.kaspi||ks(i.q);
+    li.innerHTML=`<div class="tag"><span class="hole"></span><span class="emoji" aria-hidden="true">${i.e}</span><span class="cat">${i.c}</span><h2>${i.t}</h2><p>${i.d}</p><div class="links"><a class="main" href="${o}" target="_blank" rel="noopener">Ozon</a><a href="${k}" target="_blank" rel="noopener">Kaspi</a></div></div>`;
+    grid.appendChild(li);
+  });
+  [...fl.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat));
+}
+cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>render(c);fl.appendChild(b)});
+render('Все');
+
+// Отсчёт до 1 января 2027, Казахстан (UTC+5)
+const target = Date.parse('2027-01-01T00:00:00+05:00');
+function tick(){
+  let s=Math.max(0,Math.floor((target-Date.now())/1000));
+  const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+  for(const k in v) document.getElementById(k).textContent=String(v[k]).padStart(k==='d'?1:2,'0');
+}
+tick(); setInterval(tick,1000);
+
+// Снег
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');let W,H,fl2=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+size();addEventListener('resize',size);
+for(let i=0;i<90;i++)fl2.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2.4+.6,v:Math.random()*.8+.3,w:Math.random()*Math.PI*2});
+(function loop(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(234,241,255,.75)';
+ fl2.forEach(f=>{f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x%W,f.y,f.r,0,7);cx.fill()});
+ requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
